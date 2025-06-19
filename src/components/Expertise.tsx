@@ -56,43 +56,47 @@ export const Expertise = () => {
     const logoTrack = logoTrackRef.current
 
     if (section && cards) {
-      // Animation du titre
+      // Animation du titre simplifiée
       gsap.fromTo(
         section.querySelector('h2'),
         {
           opacity: 0,
-          y: 50 
+          y: 30
         },
         {
           opacity: 1,
           y: 0,
-          duration: 1,
+          duration: 0.5,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: section,
-            start: 'top 80%',
+            start: 'top 85%',
+            toggleActions: "play none none reverse",
+            once: true
           }
         }
       )
 
-      // Animation des cartes
+      // Animation des cartes simplifiée
       cards.forEach((card, index) => {
         if (card) {
           gsap.fromTo(
             card,
             { 
               opacity: 0,
-              x: index % 2 === 0 ? -50 : 50,
               y: 30
             },
             {
               opacity: 1,
-              x: 0,
               y: 0,
-              duration: 1,
-              delay: index * 0.2,
+              duration: 0.4,
+              delay: index * 0.1,
+              ease: "power2.out",
               scrollTrigger: {
                 trigger: card,
-                start: 'top 80%',
+                start: 'top 85%',
+                toggleActions: "play none none reverse",
+                once: true
               }
             }
           )
@@ -100,7 +104,7 @@ export const Expertise = () => {
       })
     }
 
-    // Animation du défilement des logos
+    // Animation du défilement des logos simplifiée
     if (logoTrack) {
       const logoWidth = logoTrack.scrollWidth / 2
       
@@ -111,26 +115,23 @@ export const Expertise = () => {
 
       tl.to(logoTrack, {
         x: -logoWidth,
-        duration: 20,
+        duration: 30,
         ease: 'none'
       })
 
-      // Pause sur hover
+      // Pause sur hover simplifiée
       const slider = sliderRef.current
       if (slider) {
-        slider.addEventListener('mouseenter', () => {
-          tl.pause()
-        })
-        slider.addEventListener('mouseleave', () => {
-          tl.play()
-        })
-      }
-    }
-
-    return () => {
-      if (sliderRef.current) {
-        sliderRef.current.removeEventListener('mouseenter', () => {})
-        sliderRef.current.removeEventListener('mouseleave', () => {})
+        const handleMouseEnter = () => tl.pause()
+        const handleMouseLeave = () => tl.play()
+        
+        slider.addEventListener('mouseenter', handleMouseEnter)
+        slider.addEventListener('mouseleave', handleMouseLeave)
+        
+        return () => {
+          slider.removeEventListener('mouseenter', handleMouseEnter)
+          slider.removeEventListener('mouseleave', handleMouseLeave)
+        }
       }
     }
   }, [])

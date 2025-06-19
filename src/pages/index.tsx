@@ -18,7 +18,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Animation du loader
+    // Animation du loader améliorée
     const loader = loaderRef.current
     if (loader) {
       const tl = gsap.timeline({
@@ -29,61 +29,84 @@ export default function Home() {
         }
       })
 
+      // Animation d'entrée du texte
+      tl.fromTo(
+        loader.querySelector('.loader-text'),
+        {
+          opacity: 0,
+          y: 20,
+          scale: 0.9
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          ease: "power2.out"
+        }
+      )
+
+      // Animation de la barre de progression
+      tl.fromTo(
+        loader.querySelector('.loader-progress'),
+        {
+          scaleX: 0
+        },
+        {
+          scaleX: 1,
+          duration: 5,
+          ease: "power2.inOut"
+        },
+        "-=0.5"
+      )
+
+      // Animation de sortie
       tl.to(loader, {
         opacity: 0,
-        duration: 1,
+        duration: 0.8,
         ease: "power2.inOut",
-        delay: 1
+        delay: 0.5
       })
     }
 
-    // Configuration du smooth scroll
+    // Configuration du smooth scroll simplifiée
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.5,
-      effects: true,
+      smooth: 0.8,
+      effects: false,
       normalizeScroll: true
     })
 
-    // Animation des sections au scroll
+    // Animation des sections au scroll simplifiée
     const sections = gsap.utils.toArray('section')
     sections.forEach((section: any) => {
       gsap.fromTo(
         section,
         {
           opacity: 0,
-          y: 100
+          y: 50
         },
         {
           opacity: 1,
           y: 0,
-          duration: 1,
-          ease: "power3.out",
+          duration: 0.6,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 80%",
-            end: "top 20%",
-            scrub: 1
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+            once: true
           }
         }
       )
     })
 
-    // Effet de parallaxe sur le contenu
-    gsap.to("#smooth-content", {
-      yPercent: -30,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#smooth-content",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    })
-
     return () => {
-      smoother.kill()
+      if (smoother) {
+        smoother.kill()
+      }
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill())
     }
   }, [])
 
@@ -96,14 +119,30 @@ export default function Home() {
         <link rel="icon" href="/images/logo.svg" />
       </Head>
 
-      {/* Loader */}
+      {/* Loader amélioré */}
       {isLoading && (
         <div 
           ref={loaderRef}
-          className="fixed inset-0 bg-black z-50 flex items-center justify-center"
+          className="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center px-4"
         >
-          <div className="text-white text-4xl font-bold">
-           Christian Junior Braffo
+          <div className="text-center max-w-md mx-auto">
+            <div className="loader-text text-white text-2xl md:text-4xl font-bold mb-8">
+              Christian Junior Braffo
+            </div>
+            
+            {/* Barre de progression */}
+            <div className="w-full bg-gray-700 rounded-full h-1 mb-4">
+              <div className="loader-progress bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 h-1 rounded-full transform origin-left" 
+                   style={{
+                     background: 'linear-gradient(90deg, #7A19F3, #A952F3, #FF6B6B)'
+                   }}
+              />
+            </div>
+            
+            {/* Sous-titre */}
+            <div className="text-gray-400 text-sm md:text-base animate-pulse">
+              Chargement en cours...
+            </div>
           </div>
         </div>
       )}

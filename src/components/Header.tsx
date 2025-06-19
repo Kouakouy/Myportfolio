@@ -93,8 +93,8 @@ export const Header = () => {
   }
 
   return (
-    <header className="fixed w-full top-0 z-50 flex flex-col items-center pt-5 backdrop-blur-sm transition-colors duration-300">
-      <div className="w-full max-w-7xl px-4 flex justify-between items-center mb-6">
+    <header className="fixed w-full top-0 z-50 flex flex-col items-center pt-1 backdrop-blur-sm transition-colors duration-300">
+      <div className="w-full max-w-7xl px-4 flex justify-between items-center mb-2">
         <Link href="/" className="relative w-[250px] h-[60px]">
           <Image
             src="/images/logo.svg"
@@ -128,31 +128,31 @@ export const Header = () => {
         <div className="flex gap-4">
           <button 
             onClick={() => scrollToSection('home')}
-            className="nav-item bg-white text-black font-labil text-xl"
+            className="nav-item bg-white text-black font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
           >
             Home
           </button>
           <button
             onClick={() => scrollToSection('projects')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
           >
             projects
           </button>
           <button
             onClick={() => scrollToSection('expertise')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
           >
             Expertise
           </button>
           <button 
             onClick={() => scrollToSection('testimonials')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
           >
             Testimonials
           </button>
           <button 
             onClick={() => scrollToSection('contact')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
           >
             Contact
           </button>
@@ -183,7 +183,7 @@ export const Header = () => {
       {isMenuOpen && (
         <div 
           ref={menuRef}
-          className="md:hidden absolute top-32 left-0 w-full bg-white dark:bg-[#000000] shadow-lg border-t border-gray-200 dark:border-gray-800"
+          className="md:hidden absolute top-20 left-0 w-full bg-white dark:bg-[#000000] shadow-lg border-t border-gray-200 dark:border-gray-800"
         >
           <nav className="container px-4 py-6">
             <ul className="space-y-6">
