@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Styles de base pour le conteneur de logos */
+.logo-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: rgb(249 250 251);
+  padding: 2rem 0;
+}
+
+/* Pour assurer que les images sont bien visibles */
+.logo-container img {
+  pointer-events: auto;
+  user-select: none;
+}
+
+/* Assurez-vous que les images sont bien visibles */
+.tech-slider img {
+  max-width: none;
+  display: block;
+} 

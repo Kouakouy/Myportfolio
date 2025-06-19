@@ -1,0 +1,202 @@
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import Link from 'next/link'
+import Image from 'next/image'
+import { useTheme } from 'next-themes'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const { theme, setTheme } = useTheme()
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (buttonRef.current) {
+      gsap.fromTo(
+        buttonRef.current,
+        {
+          scale: 0,
+          opacity: 0,
+          rotation: -180
+        },
+        {
+          scale: 1,
+          opacity: 1,
+          rotation: 0,
+          duration: 0.5,
+          ease: "back.out(1.7)"
+        }
+      )
+    }
+  }, [])
+
+  // Animation du menu mobile
+  useEffect(() => {
+    if (!menuRef.current) return
+
+    if (isMenuOpen) {
+      gsap.fromTo(
+        menuRef.current,
+        {
+          opacity: 0,
+          y: -20,
+          scale: 0.95
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.3,
+          ease: 'power2.out'
+        }
+      )
+    }
+  }, [isMenuOpen])
+
+  const handleThemeChange = () => {
+    // Animation du bouton
+    gsap.to(buttonRef.current, {
+      rotation: 360,
+      duration: 0.5,
+      ease: "power2.inOut"
+    })
+    
+    setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
+  return (
+    <header className="fixed w-full top-0 z-50 flex flex-col items-center pt-5 backdrop-blur-sm transition-colors duration-300">
+      <div className="w-full max-w-7xl px-4 flex justify-between items-center mb-6">
+        <Link href="/" className="relative w-[250px] h-[60px]">
+          <Image
+            src="/images/logo.svg"
+            alt="logo"
+            fill
+            priority
+            className="object-contain dark:invert transition-transform duration-500"
+          />
+        </Link>
+        
+        <button
+          ref={buttonRef}
+          onClick={handleThemeChange}
+          className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
+          aria-label="Toggle theme"
+        >
+          {theme === 'dark' ? (
+            <svg className="w-6 h-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6 text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          )}
+        </button>
+      </div>
+      
+      {/* Menu Desktop */}
+      <nav className="hidden md:block bg-black rounded-[80px] px-[5px] py-[5px] shadow-[0px_12px_20px_rgba(0,0,0,0.04)]">
+        <div className="flex gap-4">
+          <Link 
+            href="#home" 
+            className="nav-item bg-white text-black font-labil text-xl"
+          >
+            Home
+          </Link>
+          <Link
+            href="#expertise" 
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+          >
+            projects
+          </Link>
+          <Link
+            href="#expertise" 
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+          >
+            Expertise
+          </Link>
+          <Link 
+            href="#testimonials" 
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+          >
+            Testimonials
+          </Link>
+          <Link 
+            href="#testimonials" 
+            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
+          >
+            Contact
+          </Link>
+        </div>
+      </nav>
+
+      {/* Menu Mobile */}
+      <div className="md:hidden flex items-center gap-4">
+        {/* Bouton Hamburger */}
+        <button
+          onClick={toggleMenu}
+          className="relative w-10 h-10 flex flex-col justify-center items-center gap-2 p-2"
+          aria-label="Toggle menu"
+        >
+          <span className={`w-6 h-0.5 bg-gray-900 dark:bg-white transition-all duration-300 ${
+            isMenuOpen ? 'rotate-45 translate-y-2.5' : ''
+          }`} />
+          <span className={`w-6 h-0.5 bg-gray-900 dark:bg-white transition-all duration-300 ${
+            isMenuOpen ? 'opacity-0' : ''
+          }`} />
+          <span className={`w-6 h-0.5 bg-gray-900 dark:bg-white transition-all duration-300 ${
+            isMenuOpen ? '-rotate-45 -translate-y-2.5' : ''
+          }`} />
+        </button>
+      </div>
+
+      {/* Menu Mobile Overlay */}
+      {isMenuOpen && (
+        <div 
+          ref={menuRef}
+          className="md:hidden absolute top-32 left-0 w-full bg-white dark:bg-[#000000] shadow-lg border-t border-gray-200 dark:border-gray-800"
+        >
+          <nav className="container px-4 py-6">
+            <ul className="space-y-6">
+              <li>
+                <Link
+                  href="#home"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#expertise"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
+                >
+                  Expertise
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#testimonials"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
+                >
+                  Testimonials
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      )}
+    </header>
+  )
+} 
