@@ -136,7 +136,7 @@ export const Expertise = () => {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-20 md:py-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="expertise">
+    <section ref={sectionRef} className="pt-32 py-20 md:py-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="expertise">
       <div className="container px-4 md:px-6">
         <h2 className="title-md text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Expertise</h2>
         
@@ -144,7 +144,9 @@ export const Expertise = () => {
           {expertiseData.map((expertise, index) => (
             <div
               key={index}
-              ref={el => cardsRef.current[index] = el}
+              ref={(el) => {
+                if (el) cardsRef.current[index] = el
+              }}
               className="bg-white dark:bg-[#000000] rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-800"
             >
               <div className="flex items-start gap-4 mb-4">

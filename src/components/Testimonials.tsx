@@ -67,6 +67,8 @@ export const Testimonials = () => {
     // Animation du titre avec SplitText et effet 3D plus prononcé
     const title = container.querySelector('h2')
     if (title) {
+      // Commenté temporairement pour tester
+      /*
       const splitTitle = new SplitText(title, { type: "chars,words,lines" })
       gsap.fromTo(
         splitTitle.chars,
@@ -91,6 +93,7 @@ export const Testimonials = () => {
           }
         }
       )
+      */
     }
 
     // Configuration du défilement automatique
@@ -142,15 +145,17 @@ export const Testimonials = () => {
   }, [currentIndex])
 
   return (
-    <section className="py-20 md:py-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="testimonials">
+    <section className="pt-32 py-20 md:py-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="testimonials">
       <div ref={containerRef} className="container relative px-4 md:px-6">
-        <h2 className="title-md text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Testimonials</h2>
+        <h2 className="font-abel text-[48px] leading-[120%] tracking-[-0.01em] text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Testimonials</h2>
         
         <div className="relative h-[300px] md:h-[400px] mb-8">
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              ref={(el) => (cardsRef.current[index] = el as HTMLDivElement)}
+              ref={(el) => {
+                if (el) cardsRef.current[index] = el
+              }}
               className={`absolute top-0 left-0 w-full transform transition-all duration-500 transform-gpu
                 ${index === currentIndex ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-95 z-0'}
               `}

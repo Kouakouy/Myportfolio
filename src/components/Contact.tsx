@@ -1,6 +1,6 @@
 export const Contact = () => {
   return (
-    <section className="py-32" id="contact">
+    <section className="pt-32 py-32" id="contact">
       <div className="container">
         <div className="flex flex-col items-center gap-12">
           <h2 className="title-xl">Let's talk!</h2>

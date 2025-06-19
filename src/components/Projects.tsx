@@ -5,35 +5,35 @@ const projectsData = [
     title: 'CFGE CI',
     category: 'Web APP',
     image: '/images/projet1.png',
-    link: '#',
+    link: 'http://www.cfge.ci',
     gradient: true
   },
   {
     title: 'CFGE BENIN',
     category: 'Web APP',
     image: '/images/projet2.png',
-    link: '#'
+    link: 'http://www.cifecbenin.net'
   },
   {
     title: 'Le Roi des Designers',
     category: 'Web APP',
     image: '/images/projet3.png',
-    link: '#'
+    link: 'http://www.leroidesdesigners.com'
   },
   {
-    title: 'Crmt',
-    category: 'Mobile App',
-    image: '/projects/crmt.png',
-    link: '#'
+    title: 'DIBY PRODUCTION',
+    category: 'Web APP',
+    image: '/images/projet4.jpg',
+    link: 'https://www.dibyproduction.com/'
   }
 ]
 
 export const Projects = () => {
   return (
-    <section className="py-20 md:py-32 bg-white" id="projects">
+    <section className="pt-32 py-20 md:py-32 bg-white border-4 border-green-500" id="projects">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center text-center mb-16 md:mb-24">
-          <h2 className="title-md text-4xl md:text-6xl mb-6 md:mb-8">Projects</h2>
+          <h2 className="font-abel text-[48px] leading-[120%] tracking-[-0.01em] text-black mb-6 md:mb-8">Projects</h2>
           <p className="font-labil text-xl md:text-[32px] max-w-3xl text-gray-600 leading-relaxed">
             As a seasoned creator of contemporary applications and digital solutions, I aim to assist you in manifesting the brand of your fantasies.
           </p>
@@ -44,6 +44,8 @@ export const Projects = () => {
             <a 
               key={index}
               href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
               className="card group w-full"
             >
               <div className={`relative w-full aspect-[592/500] ${project.gradient ? 'gradient-purple' : 'bg-gray-100'} rounded-3xl overflow-hidden transition-transform duration-300 hover:scale-[1.02]`}>
@@ -55,8 +57,8 @@ export const Projects = () => {
                 />
               </div>
               <div className="mt-8 px-2">
-                <h3 className="font-labil text-3xl md:text-[48px] leading-tight text-black">{project.title}</h3>
-                <p className="font-labil text-xl md:text-[32px] text-gray-600">{project.category}</p>
+                <h3 className="font-labil text-xl md:text-2xl leading-tight text-black">{project.title}</h3>
+                <p className="font-labil text-base md:text-lg text-gray-600">{project.category}</p>
               </div>
             </a>
           ))}

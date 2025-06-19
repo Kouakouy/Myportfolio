@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/dist/ScrollToPlugin'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTheme } from 'next-themes'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -71,6 +72,26 @@ export const Header = () => {
     setIsMenuOpen(!isMenuOpen)
   }
 
+  const scrollToSection = (sectionId: string) => {
+    console.log('Tentative de défilement vers:', sectionId)
+    const element = document.getElementById(sectionId)
+    console.log('Élément trouvé:', element)
+    if (element) {
+      console.log('Défilement vers l\'élément avec GSAP')
+      gsap.to(window, {
+        duration: 1.5,
+        scrollTo: {
+          y: element,
+          offsetY: 100
+        },
+        ease: "power2.inOut"
+      })
+    } else {
+      console.log('Élément non trouvé avec l\'ID:', sectionId)
+    }
+    setIsMenuOpen(false)
+  }
+
   return (
     <header className="fixed w-full top-0 z-50 flex flex-col items-center pt-5 backdrop-blur-sm transition-colors duration-300">
       <div className="w-full max-w-7xl px-4 flex justify-between items-center mb-6">
@@ -105,36 +126,36 @@ export const Header = () => {
       {/* Menu Desktop */}
       <nav className="hidden md:block bg-black rounded-[80px] px-[5px] py-[5px] shadow-[0px_12px_20px_rgba(0,0,0,0.04)]">
         <div className="flex gap-4">
-          <Link 
-            href="#home" 
+          <button 
+            onClick={() => scrollToSection('home')}
             className="nav-item bg-white text-black font-labil text-xl"
           >
             Home
-          </Link>
-          <Link
-            href="#expertise" 
+          </button>
+          <button
+            onClick={() => scrollToSection('projects')}
             className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
           >
             projects
-          </Link>
-          <Link
-            href="#expertise" 
+          </button>
+          <button
+            onClick={() => scrollToSection('expertise')}
             className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
           >
             Expertise
-          </Link>
-          <Link 
-            href="#testimonials" 
+          </button>
+          <button 
+            onClick={() => scrollToSection('testimonials')}
             className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
           >
             Testimonials
-          </Link>
-          <Link 
-            href="#testimonials" 
+          </button>
+          <button 
+            onClick={() => scrollToSection('contact')}
             className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl"
           >
             Contact
-          </Link>
+          </button>
         </div>
       </nav>
 
@@ -169,7 +190,7 @@ export const Header = () => {
               <li>
                 <Link
                   href="#home"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={() => scrollToSection('home')}
                   className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
                 >
                   Home
@@ -177,8 +198,17 @@ export const Header = () => {
               </li>
               <li>
                 <Link
+                  href="#projects"
+                  onClick={() => scrollToSection('projects')}
+                  className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
+                >
+                  Projects
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="#expertise"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={() => scrollToSection('expertise')}
                   className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
                 >
                   Expertise
@@ -187,10 +217,19 @@ export const Header = () => {
               <li>
                 <Link
                   href="#testimonials"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={() => scrollToSection('testimonials')}
                   className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
                 >
                   Testimonials
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#contact"
+                  onClick={() => scrollToSection('contact')}
+                  className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300"
+                >
+                  Contact
                 </Link>
               </li>
             </ul>
