@@ -10,10 +10,37 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [scrollY, setScrollY] = useState(0)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const { theme, setTheme } = useTheme()
   const menuRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+
+  // Gestion du scroll avec mouvement fluide de la navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      setScrollY(currentScrollY)
+      setIsScrolled(currentScrollY > 50)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Animation fluide du header avec GSAP
+  useEffect(() => {
+    if (headerRef.current) {
+      gsap.to(headerRef.current, {
+        y: scrollY,
+        duration: 0.1,
+        ease: "power1.out"
+      })
+    }
+  }, [scrollY])
 
   useEffect(() => {
     if (buttonRef.current) {
@@ -52,6 +79,37 @@ export const Header = () => {
           delay: 0.2
         }
       )
+    }
+
+    // Animation initiale de la navigation
+    if (navRef.current) {
+      gsap.fromTo(
+        navRef.current,
+        {
+          y: -30,
+          opacity: 0,
+          scale: 0.8
+        },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1,
+          ease: "back.out(1.7)",
+          delay: 0.3
+        }
+      )
+    }
+
+    // Animation de flottement continue
+    if (navRef.current) {
+      gsap.to(navRef.current, {
+        y: -5,
+        duration: 2,
+        ease: "power1.inOut",
+        yoyo: true,
+        repeat: -1
+      })
     }
   }, [])
 
@@ -125,7 +183,14 @@ export const Header = () => {
   }
 
   return (
-    <header className="fixed w-full top-0 z-50 flex flex-col items-center pt-1 backdrop-blur-sm transition-colors duration-300">
+    <header 
+      ref={headerRef}
+      className={`fixed w-full top-4 z-[99999] flex flex-col items-center transition-all duration-700 ease-out mx-4 ${
+        isScrolled 
+          ? 'bg-white/90 dark:bg-black/90 backdrop-blur-md shadow-lg border-b border-gray-200 dark:border-gray-800' 
+          : 'bg-transparent'
+      }`}
+    >
       <div className="w-full max-w-7xl px-4 flex justify-between items-center mb-2">
         <Link href="/" className="relative w-[250px] h-[60px]">
           <Image
@@ -176,35 +241,62 @@ export const Header = () => {
       </div>
       
       {/* Menu Desktop */}
-      <nav className="hidden md:block bg-black rounded-[80px] px-[5px] py-[5px] shadow-[0px_12px_20px_rgba(0,0,0,0.04)]">
+      <nav 
+        ref={navRef}
+        className={`hidden md:block rounded-[80px] px-[5px] py-[5px] shadow-2xl transition-all duration-500 ease-out ${
+          isScrolled 
+            ? 'bg-black dark:bg-white shadow-black/30 dark:shadow-white/30' 
+            : 'bg-black dark:bg-white shadow-black/30 dark:shadow-white/30'
+        } hover:shadow-3xl`}
+      >
         <div className="flex gap-4">
           <button 
             onClick={() => scrollToSection('home')}
-            className="nav-item bg-white text-black font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
+            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+              isScrolled 
+                ? 'bg-white dark:bg-black text-black dark:text-white' 
+                : 'bg-white dark:bg-black text-black dark:text-white'
+            }`}
           >
             Home
           </button>
           <button
             onClick={() => scrollToSection('projects')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
+            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+              isScrolled 
+                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+            }`}
           >
-            projects
+            Projects
           </button>
           <button
             onClick={() => scrollToSection('expertise')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
+            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+              isScrolled 
+                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+            }`}
           >
             Expertise
           </button>
           <button 
             onClick={() => scrollToSection('testimonials')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
+            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+              isScrolled 
+                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+            }`}
           >
             Testimonials
           </button>
           <button 
             onClick={() => scrollToSection('contact')}
-            className="nav-item text-[#C4C4C4] hover:text-white font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105"
+            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+              isScrolled 
+                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+            }`}
           >
             Contact
           </button>

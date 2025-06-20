@@ -25,6 +25,12 @@ const projectsData = [
     category: 'Web APP',
     image: '/images/projet4.jpg',
     link: 'https://www.dibyproduction.com/'
+  },
+  {
+    title: 'Tify Decor',
+    category: 'Web APP',
+    image: '/images/projet5.jpg',
+    link: 'https://tifydecor.com/'
   }
 ]
 

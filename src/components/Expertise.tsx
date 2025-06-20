@@ -168,7 +168,7 @@ export const Expertise = () => {
                   src={logo.src}
                   alt={logo.alt}
                   fill
-                  className="object-contain hover:scale-110 transition-transform duration-300 dark:invert"
+                  className="object-contain hover:scale-110 transition-transform duration-300"
                 />
               </div>
             ))}
@@ -179,7 +179,7 @@ export const Expertise = () => {
                   src={logo.src}
                   alt={logo.alt}
                   fill
-                  className="object-contain hover:scale-110 transition-transform duration-300 dark:invert"
+                  className="object-contain hover:scale-110 transition-transform duration-300"
                 />
               </div>
             ))}
