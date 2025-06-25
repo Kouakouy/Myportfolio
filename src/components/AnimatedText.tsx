@@ -71,9 +71,10 @@ const AnimatedText = forwardRef<HTMLElement, AnimatedTextProps>(
     };
 
     return (
-      <Tag ref={combinedRef} className={className}>
-        {React.Children.map(children, renderAnimatedText)}
-      </Tag>
+      React.createElement(Tag, {
+        ref: combinedRef,
+        className: className
+      }, React.Children.map(children, renderAnimatedText))
     );
   }
 );
