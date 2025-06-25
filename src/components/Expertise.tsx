@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import Image from 'next/image'
+import AnimatedText from './AnimatedText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -139,7 +140,7 @@ export const Expertise = () => {
   return (
     <section ref={sectionRef} className="pt-32 py-20 md:py-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="expertise">
       <div className="container px-4 md:px-6">
-        <h2 className="title-md text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Expertise</h2>
+        <AnimatedText as="h2" className="title-md text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Expertise</AnimatedText>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12 mb-16 md:mb-20">
           {expertiseData.map((expertise, index) => (
@@ -152,9 +153,9 @@ export const Expertise = () => {
             >
               <div className="flex items-start gap-4 mb-4">
                 <span className="text-3xl md:text-4xl">{expertise.icon}</span>
-                <h3 className="title-sm text-gray-900 dark:text-white">{expertise.title}</h3>
+                <AnimatedText as="h3" className="title-sm text-gray-900 dark:text-white">{expertise.title}</AnimatedText>
               </div>
-              <p className="body-xl text-gray-600 dark:text-gray-300">{expertise.description}</p>
+              <AnimatedText as="p" className="body-xl text-gray-600 dark:text-gray-300">{expertise.description}</AnimatedText>
             </div>
           ))}
         </div>

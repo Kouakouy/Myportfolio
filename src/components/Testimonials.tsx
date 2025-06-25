@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { SplitText } from 'gsap/dist/SplitText'
+import AnimatedText from './AnimatedText'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -147,7 +148,7 @@ export const Testimonials = () => {
   return (
     <section className="pt-32 py-20 md:py-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="testimonials">
       <div ref={containerRef} className="container relative px-4 md:px-6">
-        <h2 className="font-abel text-[48px] leading-[120%] tracking-[-0.01em] text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Testimonials</h2>
+        <AnimatedText as="h2" className="font-abel text-[48px] leading-[120%] tracking-[-0.01em] text-gray-900 dark:text-white mb-12 md:mb-16 transition-colors duration-300">Testimonials</AnimatedText>
         
         <div className="relative h-[300px] md:h-[400px] mb-8">
           {testimonials.map((testimonial, index) => (
@@ -167,7 +168,7 @@ export const Testimonials = () => {
                   </p>
                   <div className="flex items-center gap-4">
                     <div>
-                      <h3 className="font-bold text-lg md:text-xl text-gray-900 dark:text-white transform-gpu transition-colors duration-300">{testimonial.author}</h3>
+                      <AnimatedText as="h3" className="font-bold text-lg md:text-xl text-gray-900 dark:text-white transform-gpu transition-colors duration-300">{testimonial.author}</AnimatedText>
                       <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 transform-gpu transition-colors duration-300">{testimonial.role}</p>
                     </div>
                   </div>

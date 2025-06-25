@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import AnimatedText from './AnimatedText'
 
 const projectsData = [
   {
@@ -39,10 +40,10 @@ export const Projects = () => {
     <section className="pt-32 py-20 md:py-32 bg-white border-4 border-green-500" id="projects">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center text-center mb-16 md:mb-24">
-          <h2 className="font-abel text-[48px] leading-[120%] tracking-[-0.01em] text-black mb-6 md:mb-8">Projects</h2>
-          <p className="font-labil text-xl md:text-[32px] max-w-3xl text-gray-600 leading-relaxed">
+          <AnimatedText as="h2" className="font-abel text-[48px] leading-[120%] tracking-[-0.01em] text-black mb-6 md:mb-8">Projects</AnimatedText>
+          <AnimatedText as="p" className="font-labil text-xl md:text-[32px] max-w-3xl text-gray-600 leading-relaxed">
             As a seasoned creator of contemporary applications and digital solutions, I aim to assist you in manifesting the brand of your fantasies.
-          </p>
+          </AnimatedText>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
@@ -63,7 +64,7 @@ export const Projects = () => {
                 />
               </div>
               <div className="mt-8 px-2">
-                <h3 className="font-labil text-xl md:text-2xl leading-tight text-black">{project.title}</h3>
+                <AnimatedText as="h3" className="font-labil text-xl md:text-2xl leading-tight text-black">{project.title}</AnimatedText>
                 <p className="font-labil text-base md:text-lg text-gray-600">{project.category}</p>
               </div>
             </a>

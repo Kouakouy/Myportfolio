@@ -5,6 +5,7 @@ import { ScrollToPlugin } from 'gsap/dist/ScrollToPlugin'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTheme } from 'next-themes'
+import { getLenisInstance } from '../pages/index'
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
@@ -19,28 +20,15 @@ export const Header = () => {
   const navRef = useRef<HTMLElement>(null)
   const headerRef = useRef<HTMLElement>(null)
 
-  // Gestion du scroll avec mouvement fluide de la navbar
+  // Gestion du scroll pour l'effet de fond/flou uniquement
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
-      setScrollY(currentScrollY)
       setIsScrolled(currentScrollY > 50)
     }
-
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  // Animation fluide du header avec GSAP
-  useEffect(() => {
-    if (headerRef.current) {
-      gsap.to(headerRef.current, {
-        y: scrollY,
-        duration: 0.1,
-        ease: "power1.out"
-      })
-    }
-  }, [scrollY])
 
   useEffect(() => {
     if (buttonRef.current) {
@@ -167,15 +155,14 @@ export const Header = () => {
     const element = document.getElementById(sectionId)
     console.log('Élément trouvé:', element)
     if (element) {
-      console.log('Défilement vers l\'élément avec GSAP')
-      gsap.to(window, {
-        duration: 1.5,
-        scrollTo: {
-          y: element,
-          offsetY: 100
-        },
-        ease: "power2.inOut"
-      })
+      const lenis = getLenisInstance && getLenisInstance();
+      if (lenis) {
+        // Utilise Lenis pour le scroll smooth synchronisé
+        lenis.scrollTo(element, { offset: -100 })
+      } else {
+        // Fallback natif
+        element.scrollIntoView({ behavior: 'smooth' })
+      }
     } else {
       console.log('Élément non trouvé avec l\'ID:', sectionId)
     }

@@ -8,9 +8,13 @@ import { Contact } from '../components/Contact'
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-import { ScrollSmoother } from 'gsap/dist/ScrollSmoother'
+import Lenis from 'lenis'
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
+gsap.registerPlugin(ScrollTrigger)
+
+// Export Lenis instance pour d'autres composants
+let lenisInstance: Lenis | null = null;
+export function getLenisInstance() { return lenisInstance; }
 
 export default function Home() {
   const mainRef = useRef<HTMLElement>(null)
@@ -69,14 +73,31 @@ export default function Home() {
       })
     }
 
-    // Configuration du smooth scroll simplifiée
-    const smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 0.8,
-      effects: false,
-      normalizeScroll: true
+    // --- Smooth scroll avec Lenis ---
+    const lenis = new Lenis({
+      lerp: 0.02,
+      touchMultiplier: 1.5,
     })
+    lenisInstance = lenis;
+    function raf(time: number) {
+      lenis.raf(time)
+      requestAnimationFrame(raf)
+    }
+    requestAnimationFrame(raf)
+    // Synchronisation GSAP + Lenis
+    lenis.on('scroll', ScrollTrigger.update)
+    ScrollTrigger.scrollerProxy(document.body, {
+      scrollTop(value) {
+        if (typeof value !== 'undefined') {
+          lenis.scrollTo(value)
+        }
+        return lenis.scroll;
+      },
+      getBoundingClientRect() {
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+      },
+    })
+    // --- Fin intégration Lenis ---
 
     // Animation des sections au scroll simplifiée
     const sections = gsap.utils.toArray('section')
@@ -103,9 +124,7 @@ export default function Home() {
     })
 
     return () => {
-      if (smoother) {
-        smoother.kill()
-      }
+      lenis.destroy()
       ScrollTrigger.getAll().forEach(trigger => trigger.kill())
     }
   }, [])
