@@ -132,9 +132,15 @@ export const Hero = () => {
   return (
     <section ref={sectionRef} className="min-h-screen flex flex-col justify-center pt-20 md:pt-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="home">
       <div className="container px-4 md:px-6">
-        <AnimatedText className="font-abel font-normal text-[60px] sm:text-[80px] md:text-[120px] xl:text-[140px] leading-[90%] tracking-[-0.02em] text-center mb-12 md:mb-20 text-gray-900 dark:text-white transition-colors duration-300">
-          Fullstack <br />Developer
-        </AnimatedText>
+        <div className="text-center mb-12 md:mb-20">
+          <AnimatedText className="font-abel font-normal text-[60px] sm:text-[80px] md:text-[120px] xl:text-[140px] leading-[90%] tracking-[-0.02em] text-gray-900 dark:text-white transition-colors duration-300">
+            Fullstack
+          </AnimatedText>
+          <div className="h-4 md:h-6"></div>
+          <AnimatedText className="font-abel font-normal text-[60px] sm:text-[80px] md:text-[120px] xl:text-[140px] leading-[90%] tracking-[-0.02em] text-gray-900 dark:text-white transition-colors duration-300">
+            Developer
+          </AnimatedText>
+        </div>
         
         <div className="flex flex-col md:flex-row justify-between items-start gap-8 md:gap-12">
           <div className="space-y-2 w-full md:w-auto">
