@@ -160,7 +160,7 @@ export default function Home() {
             
             {/* Sous-titre */}
             <div className="text-gray-400 text-sm md:text-base animate-pulse">
-              Chargement en cours...
+              Loading...
             </div>
           </div>
         </div>
