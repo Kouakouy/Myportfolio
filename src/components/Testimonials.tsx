@@ -40,72 +40,11 @@ export const Testimonials = () => {
   }
 
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
-
-    // Animation initiale avec effet 3D plus prononcé
-    gsap.fromTo(
-      container,
-      { 
-        opacity: 0, 
-        y: 200,
-        rotationX: 90,
-        transformOrigin: "50% 50% -200"
-      },
-      {
-        opacity: 1,
-        y: 0,
-        rotationX: 0,
-        duration: 2,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: container,
-          start: 'top 80%',
-        },
-      }
-    )
-
-    // Animation du titre avec SplitText et effet 3D plus prononcé
-    const title = container.querySelector('h2')
-    if (title) {
-      // Commenté temporairement pour tester
-      /*
-      const splitTitle = new SplitText(title, { type: "chars,words,lines" })
-      gsap.fromTo(
-        splitTitle.chars,
-        {
-          opacity: 0,
-          y: 200,
-          rotationX: -90,
-          transformOrigin: "0% 50% -200",
-          z: -200
-        },
-        {
-          opacity: 1,
-          y: 0,
-          rotationX: 0,
-          z: 0,
-          duration: 1.5,
-          stagger: 0.03,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: title,
-            start: 'top 80%',
-          }
-        }
-      )
-      */
-    }
-
     // Configuration du défilement automatique
     const autoplayInterval = setInterval(nextTestimonial, 8000)
 
     return () => {
       clearInterval(autoplayInterval)
-      if (title) {
-        const splitTitle = new SplitText(title, { type: "chars,words,lines" })
-        splitTitle.revert()
-      }
     }
   }, [])
 
@@ -118,27 +57,21 @@ export const Testimonials = () => {
       if (!card) return
 
       if (index === currentIndex) {
-        // Animation pour le témoignage entrant avec effet 3D plus prononcé
+        // Animation pour le témoignage entrant, plus rapide et simple
         timeline.current?.to(card, {
           opacity: 1,
           scale: 1,
-          rotationY: 0,
-          rotationX: 0,
-          z: 0,
-          duration: 1.5,
-          ease: "power3.out",
+          duration: 0.5,
+          ease: "power2.out",
           zIndex: 1
         })
       } else {
-        // Animation pour les témoignages sortants avec effet 3D plus prononcé
+        // Animation pour les témoignages sortants, plus rapide et simple
         timeline.current?.to(card, {
           opacity: 0,
-          scale: 0.9,
-          rotationY: index < currentIndex ? -90 : 90,
-          rotationX: 45,
-          z: -200,
-          duration: 1.5,
-          ease: "power3.out",
+          scale: 0.95,
+          duration: 0.5,
+          ease: "power2.in",
           zIndex: 0
         }, "<")
       }
