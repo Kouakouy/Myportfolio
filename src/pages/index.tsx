@@ -133,7 +133,7 @@ export default function Home() {
     <>
       <Head>
         <title>Portfolio - Christian Junior Braffo</title>
-        <meta name="description" content="Portfolio de Joey - Développeur Fullstack" />
+        <meta name="description" content="Portfolio de Christian Junior Braffo - Développeur Fullstack" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/images/logo.svg" />
       </Head>
