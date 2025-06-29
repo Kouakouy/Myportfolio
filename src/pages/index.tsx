@@ -75,7 +75,7 @@ export default function Home() {
 
     // --- Smooth scroll avec Lenis ---
     const lenis = new Lenis({
-      lerp: 0.02,
+      lerp: 0.08,
       touchMultiplier: 1.5,
     })
     lenisInstance = lenis;
