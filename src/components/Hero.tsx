@@ -5,9 +5,7 @@ import { SplitText } from 'gsap/dist/SplitText'
 import AnimatedText from './AnimatedText'
 import Image from 'next/image'
 import Typewriter from './Typewriter'
-
 gsap.registerPlugin(ScrollTrigger, SplitText)
-
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
   const subtitleRef = useRef<HTMLHeadingElement>(null)
