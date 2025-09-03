@@ -1,5 +1,4 @@
 import AnimatedText from './AnimatedText'
-
 export const Contact = () => {
   return (
     <section className="pt-32 py-32 bg-white dark:bg-black" id="contact">
