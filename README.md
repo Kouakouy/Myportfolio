@@ -1,40 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Portfolio - KOUAKOU ESPERANCE YANNICK
 
-## Getting Started
+## 🚀 À propos
 
-First, run the development server:
+Portfolio professionnel de **KOUAKOU ESPERANCE YANNICK**, développeur Fullstack passionné et formateur. Ce portfolio présente mes compétences, projets et expertise dans le développement web moderne.
+
+## ✨ Fonctionnalités
+
+### 🎨 Design & UX
+- **Design moderne et responsive** adapté à tous les appareils
+- **Mode sombre/clair** avec transition fluide
+- **Animations GSAP** pour une expérience utilisateur immersive
+- **Smooth scrolling** avec Lenis pour des transitions fluides
+- **Interface intuitive** avec navigation claire
+
+### 📱 Sections principales
+1. **Accueil** - Présentation personnelle avec nom et titre
+2. **Projets** - Portfolio de réalisations avec technologies utilisées
+3. **Expertise** - Compétences techniques détaillées
+4. **Contact** - Informations de contact et réseaux sociaux
+
+### 🛠️ Technologies utilisées
+- **Frontend**: Next.js, React, TypeScript, Tailwind CSS
+- **Animations**: GSAP (GreenSock)
+- **Smooth Scroll**: Lenis
+- **Icons**: SVG personnalisés
+- **Deployment**: Vercel
+
+## 🎯 Améliorations apportées
+
+### ✅ Modifications effectuées
+- **Nom mis à jour** : KOUAKOU ESPERANCE YANNICK
+- **Composant Testimonials supprimé** pour une navigation plus fluide
+- **Traduction en français** de tous les textes
+- **Email de contact mis à jour** : contact@kouakouesperance.com
+- **Descriptions enrichies** pour chaque projet
+- **Technologies ajoutées** pour chaque projet
+- **Section contact améliorée** avec informations supplémentaires
+- **Navigation traduite** (Accueil, Projets, Compétences, Contact)
+
+### 🎨 Améliorations visuelles
+- **Cartes de projets redessinées** avec plus d'informations
+- **Effets de hover améliorés** sur les projets
+- **Section contact enrichie** avec icônes et informations structurées
+- **Animations optimisées** pour une meilleure performance
+
+## 🚀 Installation et démarrage
 
 ```bash
+# Cloner le repository
+git clone [url-du-repo]
+
+# Installer les dépendances
+npm install
+
+# Lancer en mode développement
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build pour la production
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Structure du projet
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── components/
+│   ├── AnimatedText.tsx      # Composant de texte animé
+│   ├── Contact.tsx           # Section contact
+│   ├── Expertise.tsx         # Section expertise
+│   ├── Header.tsx            # Navigation principale
+│   ├── Hero.tsx              # Section d'accueil
+│   └── Projects.tsx          # Section projets
+├── pages/
+│   └── index.tsx             # Page principale
+└── styles/
+    └── globals.css           # Styles globaux
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## 🎨 Personnalisation
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+### Couleurs et thème
+Le portfolio utilise Tailwind CSS avec un système de couleurs personnalisé :
+- **Mode clair** : Fond blanc avec texte noir
+- **Mode sombre** : Fond noir avec texte blanc
+- **Accents** : Dégradés et couleurs d'accent personnalisées
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Animations
+Les animations sont gérées par GSAP avec :
+- **Animations d'entrée** pour chaque section
+- **Effets de parallaxe** au scroll
+- **Transitions fluides** entre les modes
+- **Animations de hover** sur les éléments interactifs
 
-## Learn More
+## 📞 Contact
 
-To learn more about Next.js, take a look at the following resources:
+- **Email** : contact@kouakouesperance.com
+- **Localisation** : Côte d'Ivoire
+- **Disponibilité** : Disponible pour vos projets
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## 📄 Licence
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Ce projet est sous licence MIT. N'hésitez pas à l'utiliser comme base pour votre propre portfolio.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+**Développé avec ❤️ par KOUAKOU ESPERANCE YANNICK**

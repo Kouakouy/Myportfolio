@@ -6,8 +6,8 @@ import { ThemeProvider } from 'next-themes'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Christian Junior Braffo - Portfolio',
-  description: 'Fullstack Developer & Cloud Operator',
+  title: 'Kouakou Esperance yannick. - Portfolio',
+  description: 'Développeur Fullstack',
 }
 
 export default function RootLayout({

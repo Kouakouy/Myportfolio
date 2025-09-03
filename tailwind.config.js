@@ -10,6 +10,8 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
+        'abel': ['Abel', 'sans-serif'],
+        'labil': ['Labil', 'sans-serif'],
       },
       colors: {
         primary: {

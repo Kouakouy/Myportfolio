@@ -13,6 +13,8 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [scrollY, setScrollY] = useState(0)
+  const [activeSection, setActiveSection] = useState<string>('home')
+  const [scrollProgress, setScrollProgress] = useState<number>(0)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const { theme, setTheme } = useTheme()
@@ -25,9 +27,42 @@ export const Header = () => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
       setIsScrolled(currentScrollY > 50)
+      const doc = document.documentElement
+      const total = (doc.scrollHeight - doc.clientHeight) || 1
+      setScrollProgress(Math.min(100, Math.max(0, (currentScrollY / total) * 100)))
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Active section tracking
+  useEffect(() => {
+    const ids = ['home', 'projects', 'expertise', 'contact']
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[]
+
+    if (sections.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]) {
+          const id = visible[0].target.id
+          setActiveSection(id)
+        }
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -60% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1]
+      }
+    )
+
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -178,18 +213,84 @@ export const Header = () => {
           : 'bg-transparent'
       }`}
     >
-      <div className="w-full max-w-7xl px-4 flex justify-between items-center mb-2">
-        <Link href="/" className="relative w-[250px] h-[60px]">
-          <Image
-            src="/images/logo.svg"
-            alt="logo"
-            fill
-            priority
-            className="object-contain dark:invert transition-transform duration-500"
-          />
+      {/* Scroll progress bar */}
+      <div className="absolute -top-4 left-0 right-0 h-1 rounded-full bg-gray-200/60 dark:bg-white/10 overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-emerald-400 transition-[width] duration-200"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+      <div className="w-full max-w-7xl px-4 flex justify-center items-center relative">
+        {/* Logo / Brand à gauche */}
+        <Link
+          href="#home"
+          onClick={() => scrollToSection('home')}
+          className="absolute left-0 hidden md:flex items-center gap-3 group"
+        >
+          <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-1 ring-black/10 dark:ring-white/10 bg-white dark:bg-black shadow-md shadow-black/10 dark:shadow-white/5 group-hover:scale-105 transition-transform duration-300">
+            <h1/> K.E.Y <h1/>
+          </div>
+          <span className="font-labil text-lg text-gray-900 dark:text-white opacity-80 group-hover:opacity-100 transition-opacity">Kouakou E.</span>
         </Link>
+        {/* Navigation Desktop - Centrée */}
+        <nav 
+          ref={navRef}
+          className={`hidden md:block rounded-[80px] px-[5px] py-[5px] shadow-2xl transition-all duration-500 ease-out ${
+            isScrolled 
+              ? 'bg-black dark:bg-white shadow-black/30 dark:shadow-white/30' 
+              : 'bg-black dark:bg-white shadow-black/30 dark:shadow-white/30'
+          } hover:shadow-3xl`}
+        >
+          <div className="flex gap-2 p-1">
+            <button 
+              onClick={() => scrollToSection('home')}
+              className={`nav-item relative font-labil text-xl px-5 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+                isScrolled 
+                  ? 'bg-white dark:bg-black text-black dark:text-white' 
+                  : 'bg-white dark:bg-black text-black dark:text-white'
+              } ${activeSection === 'home' ? 'ring-2 ring-indigo-500/50' : ''}`}
+            >
+              <span className="relative z-10">Accueil</span>
+              <span className="absolute inset-0 rounded-[60px] ring-1 ring-black/10 dark:ring-white/10"></span>
+            </button>
+            <button
+              onClick={() => scrollToSection('projects')}
+              className={`nav-item relative font-labil text-xl px-5 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+                isScrolled 
+                  ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                  : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+              } ${activeSection === 'projects' ? 'text-white dark:text-black' : ''}`}
+            >
+              <span className="relative z-10">Projets</span>
+              <span className="pointer-events-none absolute left-1/2 bottom-1 h-[2px] w-0 -translate-x-1/2 bg-white dark:bg-black transition-all duration-300 group-hover:w-3/4"></span>
+            </button>
+            <button
+              onClick={() => scrollToSection('expertise')}
+              className={`nav-item relative font-labil text-xl px-5 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+                isScrolled 
+                  ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                  : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+              } ${activeSection === 'expertise' ? 'text-white dark:text-black' : ''}`}
+            >
+              <span className="relative z-10">Compétences</span>
+              <span className="pointer-events-none absolute left-1/2 bottom-1 h-[2px] w-0 -translate-x-1/2 bg-white dark:bg-black transition-all duration-300 group-hover:w-3/4"></span>
+            </button>
+            <button 
+              onClick={() => scrollToSection('contact')}
+              className={`nav-item relative font-labil text-xl px-5 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
+                isScrolled 
+                  ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
+                  : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
+              } ${activeSection === 'contact' ? 'text-white dark:text-black' : ''}`}
+            >
+              <span className="relative z-10">Contact</span>
+              <span className="pointer-events-none absolute left-1/2 bottom-1 h-[2px] w-0 -translate-x-1/2 bg-white dark:bg-black transition-all duration-300 group-hover:w-3/4"></span>
+            </button>
+          </div>
+        </nav>
         
-        <div className="flex items-center gap-3">
+        {/* Boutons à droite */}
+        <div className="absolute right-0 flex items-center gap-3">
           <button
             ref={buttonRef}
             onClick={handleThemeChange}
@@ -205,6 +306,15 @@ export const Header = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
             )}
+          </button>
+
+          {/* CTA Desktop */}
+          <button
+            onClick={() => scrollToSection('contact')}
+            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 text-white text-sm font-medium shadow-lg shadow-indigo-600/20 hover:shadow-emerald-500/20 transition-all duration-300"
+          >
+            Travaillons ensemble
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
           </button>
 
           {/* Menu Mobile - Bouton Hamburger */}
@@ -226,69 +336,6 @@ export const Header = () => {
           </button>
         </div>
       </div>
-      
-      {/* Menu Desktop */}
-      <nav 
-        ref={navRef}
-        className={`hidden md:block rounded-[80px] px-[5px] py-[5px] shadow-2xl transition-all duration-500 ease-out ${
-          isScrolled 
-            ? 'bg-black dark:bg-white shadow-black/30 dark:shadow-white/30' 
-            : 'bg-black dark:bg-white shadow-black/30 dark:shadow-white/30'
-        } hover:shadow-3xl`}
-      >
-        <div className="flex gap-4">
-          <button 
-            onClick={() => scrollToSection('home')}
-            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
-              isScrolled 
-                ? 'bg-white dark:bg-black text-black dark:text-white' 
-                : 'bg-white dark:bg-black text-black dark:text-white'
-            }`}
-          >
-            Home
-          </button>
-          <button
-            onClick={() => scrollToSection('projects')}
-            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
-              isScrolled 
-                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
-                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
-            }`}
-          >
-            Projects
-          </button>
-          <button
-            onClick={() => scrollToSection('expertise')}
-            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
-              isScrolled 
-                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
-                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
-            }`}
-          >
-            Expertise
-          </button>
-          <button 
-            onClick={() => scrollToSection('testimonials')}
-            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
-              isScrolled 
-                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
-                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
-            }`}
-          >
-            Testimonials
-          </button>
-          <button 
-            onClick={() => scrollToSection('contact')}
-            className={`nav-item font-labil text-xl px-6 py-3 rounded-[60px] transition-all duration-300 hover:scale-105 ${
-              isScrolled 
-                ? 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black' 
-                : 'text-[#C4C4C4] dark:text-gray-600 hover:text-white dark:hover:text-black'
-            }`}
-          >
-            Contact
-          </button>
-        </div>
-      </nav>
 
       {/* Menu Mobile Overlay */}
       {isMenuOpen && (
@@ -304,7 +351,7 @@ export const Header = () => {
                   onClick={() => scrollToSection('home')}
                   className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300 py-2"
                 >
-                  Home
+                  Accueil
                 </Link>
               </li>
               <li>
@@ -313,7 +360,7 @@ export const Header = () => {
                   onClick={() => scrollToSection('projects')}
                   className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300 py-2"
                 >
-                  Projects
+                  Projets
                 </Link>
               </li>
               <li>
@@ -322,16 +369,7 @@ export const Header = () => {
                   onClick={() => scrollToSection('expertise')}
                   className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300 py-2"
                 >
-                  Expertise
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#testimonials"
-                  onClick={() => scrollToSection('testimonials')}
-                  className="block text-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-300 py-2"
-                >
-                  Testimonials
+                  Compétences
                 </Link>
               </li>
               <li>
