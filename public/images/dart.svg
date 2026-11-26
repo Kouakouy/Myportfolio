@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M16 17L10 25V44L16 50H42L48 44L16 17Z" fill="#0175C2"/>
+  <path d="M16 17H40L52 29V48L42 50L16 17Z" fill="#29B6F6"/>
+  <path d="M16 17L24 10H42L52 20V29L40 17H16Z" fill="#00D2B8"/>
+  <path d="M16 17V41L24 49H42L48 44L16 17Z" fill="#00B4AB" fill-opacity="0.85"/>
+  <path d="M16 17H39L52 30V45L42 50L16 17Z" fill="url(#dart_grad)"/>
+  <defs>
+    <linearGradient id="dart_grad" x1="16" y1="17" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#40C4FF"/>
+      <stop offset="1" stop-color="#0175C2"/>
+    </linearGradient>
+  </defs>
+</svg>

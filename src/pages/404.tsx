@@ -1,33 +1,37 @@
 import Link from 'next/link'
 import Head from 'next/head'
+import { profile } from '@/data/portfolioData'
 
 export default function Custom404() {
   return (
     <>
       <Head>
-        <title>404 - Page non trouvée | Christian Junior Braffo</title>
+        <title>404 - Page non trouvée | {profile.fullName}</title>
         <meta name="description" content="Page non trouvée" />
       </Head>
-      
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
-        <div className="text-center max-w-md mx-auto px-4">
-          <h1 className="text-8xl font-bold text-gray-900 dark:text-white mb-4">
+
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] dark:bg-[#090B10] px-4">
+        <div className="text-center max-w-md mx-auto">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-600 dark:text-emerald-400 mb-3">
+            Erreur 404
+          </p>
+          <h1 className="font-display text-7xl sm:text-8xl font-bold text-slate-950 dark:text-white mb-4">
             404
           </h1>
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+          <h2 className="font-display text-2xl font-semibold text-slate-800 dark:text-slate-200 mb-3">
             Page non trouvée
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
-            Désolé, la page que vous recherchez n'existe pas ou a été déplacée.
+          <p className="text-slate-600 dark:text-slate-400 mb-8">
+            Désolé, la page que vous recherchez n&apos;existe pas ou a été déplacée.
           </p>
           <Link
             href="/"
-            className="inline-block bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-lg hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity"
           >
-            Retour à l'accueil
+            Retour à l&apos;accueil
           </Link>
         </div>
       </div>
     </>
   )
-} 
+}

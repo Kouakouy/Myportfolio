@@ -1,28 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Calque_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2031.93 1347.72">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#090B10"/>
+  <rect x="4" y="4" width="112" height="112" rx="24" stroke="url(#grad)" stroke-width="2.5"/>
+  <path d="M32 34V86M32 60L54 34M42 50L58 86" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 34H90M70 60H86M70 86H90M70 34V86" stroke="url(#grad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="34" r="4.5" fill="#10B981"/>
   <defs>
-    <style>
-      .cls-1 {
-        font-family: Ubuntu-Light, Ubuntu;
-        font-size: 202.39px;
-        font-weight: 300;
-      }
-
-      .cls-1, .cls-2 {
-        fill: #1d1d1b;
-      }
-
-      .cls-2 {
-        stroke: #1d1d1b;
-        stroke-miterlimit: 10;
-      }
-    </style>
+    <linearGradient id="grad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
   </defs>
-  <g id="Calque_1-2" data-name="Calque_1">
-    <text class="cls-1" transform="translate(0 1308.05)"><tspan x="0" y="0">Christian Junior Braffo</tspan></text>
-    <g>
-      <path class="cls-2" d="M1385.83,560.72v333.86c0,22.79-18.47,41.26-41.26,41.26h-240.83c-22.79,0-41.26-18.47-41.26-41.26v-20.06c0-22.79,18.47-41.26,41.26-41.26h125.67c22.79,0,41.26-18.47,41.26-41.26v-125.67c0-22.79-18.47-41.26-41.26-41.26h-125.67c-22.79,0-41.26-18.47-41.26-41.26v-23.09c0-22.79,18.47-41.26,41.26-41.26h240.83c22.79,0,41.26,18.47,41.26,41.26Z"/>
-      <path class="cls-2" d="M1385.83,45.41v313.98c0,24.8-20.11,44.91-44.91,44.91h-233.53c-24.8,0-44.91-20.11-44.91-44.91v-15.79c0-24.8,20.11-44.91,44.91-44.91h118.37c24.8,0,44.91-20.11,44.91-44.91v-118.37c0-24.8-20.11-44.91-44.91-44.91h-223.98c-24.8,0-44.91,20.11-44.91,44.91v755.52c0,24.8-20.11,44.91-44.91,44.91h-220.95c-24.8,0-44.91-20.11-44.91-44.91v-12.76c0-24.8,20.11-44.91,44.91-44.91h118.37c24.8,0,44.91-20.11,44.91-44.91V135.41c0-24.8-20.11-44.91-44.91-44.91h-118.37c-24.8,0-44.91-20.11-44.91-44.91v-.18c0-24.8,20.11-44.91,44.91-44.91h649.91c24.8,0,44.91,20.11,44.91,44.91Z"/>
-    </g>
-  </g>
 </svg>

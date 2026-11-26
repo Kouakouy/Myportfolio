@@ -4,30 +4,29 @@ module.exports = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        'abel': ['Abel', 'sans-serif'],
-        'labil': ['Labil', 'sans-serif'],
+        display: ['"Space Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        primary: {
-          light: '#3B82F6',
-          dark: '#60A5FA',
+        surface: {
+          light: '#FAF9F6',
+          dark: '#090B10',
         },
-        background: {
+        card: {
           light: '#FFFFFF',
-          dark: '#111827',
+          dark: '#111520',
         },
-        text: {
-          light: '#1F2937',
-          dark: '#F9FAFB',
+        accent: {
+          cobalt: '#2563EB',
+          emerald: '#10B981',
         },
       },
     },
   },
   plugins: [],
-} 
+}

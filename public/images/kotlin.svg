@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M10 10H54L32 32L54 54H10V10Z" fill="url(#kotlin_grad)"/>
+  <defs>
+    <linearGradient id="kotlin_grad" x1="52" y1="10" x2="10" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E44857"/>
+      <stop offset="0.5" stop-color="#C711E1"/>
+      <stop offset="1" stop-color="#7F52FF"/>
+    </linearGradient>
+  </defs>
+</svg>

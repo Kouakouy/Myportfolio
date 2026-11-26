@@ -10,17 +10,17 @@ type TypewriterProps = {
 
 export default function Typewriter({
   words,
-  typingSpeedMs = 80,
-  deletingSpeedMs = 40,
-  pauseMs = 1200,
-  className
+  typingSpeedMs = 70,
+  deletingSpeedMs = 35,
+  pauseMs = 1500,
+  className = '',
 }: TypewriterProps) {
   const [wordIndex, setWordIndex] = useState(0)
-  const [displayed, setDisplayed] = useState('')
+  const [displayed, setDisplayed] = useState(words[0] ?? '')
   const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
-    const currentWord = words[wordIndex % words.length]
+    const currentWord = words[wordIndex % words.length] ?? ''
 
     if (!isDeleting) {
       if (displayed.length < currentWord.length) {
@@ -28,29 +28,29 @@ export default function Typewriter({
           setDisplayed(currentWord.slice(0, displayed.length + 1))
         }, typingSpeedMs)
         return () => clearTimeout(id)
-      } else {
-        const id = setTimeout(() => setIsDeleting(true), pauseMs)
-        return () => clearTimeout(id)
       }
-    } else {
-      if (displayed.length > 0) {
-        const id = setTimeout(() => {
-          setDisplayed(currentWord.slice(0, displayed.length - 1))
-        }, deletingSpeedMs)
-        return () => clearTimeout(id)
-      } else {
-        setIsDeleting(false)
-        setWordIndex((prev) => (prev + 1) % words.length)
-      }
+      const id = setTimeout(() => setIsDeleting(true), pauseMs)
+      return () => clearTimeout(id)
     }
+
+    if (displayed.length > 0) {
+      const id = setTimeout(() => {
+        setDisplayed(currentWord.slice(0, displayed.length - 1))
+      }, deletingSpeedMs)
+      return () => clearTimeout(id)
+    }
+
+    setIsDeleting(false)
+    setWordIndex((prev) => (prev + 1) % words.length)
   }, [displayed, isDeleting, pauseMs, typingSpeedMs, deletingSpeedMs, words, wordIndex])
 
   return (
-    <span className={className}>
-      {displayed}
-      <span className="inline-block w-[2px] h-[1em] align-[-0.1em] bg-gray-900 dark:bg-white ml-1 animate-pulse" />
+    <span className={`inline-flex items-center ${className}`} aria-live="polite">
+      <span>{displayed}</span>
+      <span
+        aria-hidden="true"
+        className="inline-block w-[2px] h-[0.95em] bg-blue-600 dark:bg-emerald-400 ml-1.5 animate-pulse"
+      />
     </span>
   )
 }
-
-

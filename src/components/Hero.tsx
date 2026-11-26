@@ -1,225 +1,208 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-import { SplitText } from 'gsap/dist/SplitText'
-import AnimatedText from './AnimatedText'
 import Image from 'next/image'
+import gsap from 'gsap'
 import Typewriter from './Typewriter'
-gsap.registerPlugin(ScrollTrigger, SplitText)
+import { keyMetrics, profile } from '@/data/portfolioData'
+import { scrollToSection } from '@/lib/scroll'
+
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null)
-  const subtitleRef = useRef<HTMLHeadingElement>(null)
-  const emailRef = useRef<HTMLAnchorElement>(null)
-  const descriptionRef = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
     const section = sectionRef.current
-    const subtitle = subtitleRef.current
-    const email = emailRef.current
-    const description = descriptionRef.current
+    if (!section) return
 
-    if (!section || !subtitle || !email || !description) return
-
-    // Timeline principale
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" }
-    })
-
-    // Animation du nom
-    tl.fromTo(
-      section.querySelector('.hero-name'),
-      {
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 22,
         opacity: 0,
-        y: 50,
-        scale: 0.8
-      },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 1
-      }
-    )
-
-    // Animation du titre
-    tl.fromTo(
-      section.querySelector('.hero-title'),
-      {
-        opacity: 0,
-        y: 50,
-        scale: 0.8
-      },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 1
-      },
-      "-=0.8"
-    )
-
-    // Animation du sous-titre
-    tl.fromTo(
-      subtitle,
-      {
-        opacity: 0,
-        y: 50,
-        scale: 0.8
-      },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 1
-      },
-      "-=0.6"
-    )
-
-    // Animation de l'email
-    tl.fromTo(
-      email,
-      {
-        opacity: 0,
-        x: -50
-      },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1
-      },
-      "-=0.5"
-    )
-
-    // Animation de la description
-    tl.fromTo(
-      description,
-      {
-        opacity: 0,
-        y: 50
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1
-      },
-      "-=0.5"
-    )
-
-    // Effet de parallaxe au scroll
-    gsap.to(section, {
-      yPercent: 30,
-      ease: "none",
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    })
-
-    // Animation des éléments au scroll
-    gsap.utils.toArray('.animate-on-scroll').forEach((element: any) => {
-      gsap.fromTo(
-        element,
-        {
-          opacity: 0,
-          y: 100
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          scrollTrigger: {
-            trigger: element,
-            start: "top 80%",
-            end: "top 20%",
-            scrub: 1
-          }
-        }
-      )
-    })
-
-    // Animation de l'email au hover
-    email.addEventListener('mouseenter', () => {
-      gsap.to(email, {
-        scale: 1.05,
-        duration: 0.3,
-        ease: "power2.out"
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
       })
-    })
+    }, section)
 
-    email.addEventListener('mouseleave', () => {
-      gsap.to(email, {
-        scale: 1,
-        duration: 0.3,
-        ease: "power2.out"
-      })
-    })
-
-    return () => {
-      email.removeEventListener('mouseenter', () => {})
-      email.removeEventListener('mouseleave', () => {})
-    }
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={sectionRef} className="min-h-screen flex flex-col justify-center pt-20 md:pt-32 bg-white dark:bg-[#000000] transition-colors duration-300" id="home">
-      <div className="container px-4 md:px-6">
-        <div className="text-center mb-12 md:mb-20">
-          {/* Nom */}
-          <div className="hero-name mb-6">
-            <AnimatedText className="font-abel font-normal text-[40px] sm:text-[60px] md:text-[80px] xl:text-[100px] leading-[90%] tracking-[-0.02em] text-gray-900 dark:text-white transition-colors duration-300">
-              KOUAKOU ESPERANCE
-            </AnimatedText>
-            <AnimatedText className="font-abel font-normal text-[40px] sm:text-[60px] md:text-[80px] xl:text-[100px] leading-[90%] tracking-[-0.02em] text-gray-900 dark:text-white transition-colors duration-300">
-              YANNICK
-            </AnimatedText>
-          </div>
-          
-          {/* Titre */}
-          <div className="hero-title">
-            <AnimatedText className="font-abel font-normal text-[60px] sm:text-[80px] md:text-[120px] xl:text-[140px] leading-[90%] tracking-[-0.02em] text-gray-900 dark:text-white transition-colors duration-300">
-              <Typewriter words={["Fullstack", "Frontend", "Backend"]} />
-            </AnimatedText>
-            <div className="h-4 md:h-6"></div>
-            <AnimatedText className="font-abel font-normal text-[60px] sm:text-[80px] md:text-[120px] xl:text-[140px] leading-[90%] tracking-[-0.02em] text-gray-900 dark:text-white transition-colors duration-300">
-              Developer
-            </AnimatedText>
-          </div>
-        </div>
-        
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8 md:gap-12">
-          <div className="space-y-2 w-full md:w-auto">
-            <AnimatedText as="h2" className="font-abel text-xl md:text-2xl text-gray-900 dark:text-white transition-colors duration-300">
-              Parlons de votre projet
-            </AnimatedText>
-            <a 
-              ref={emailRef}
-              href="mailto:contact@kouakouesperance.com" 
-              className="body-xl text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors duration-300 break-words"
-            >
-              <AnimatedText as="span" className="inline-block">contact@kouakouesperance.com</AnimatedText>
-            </a>
-          </div>
-          <div className="w-full md:max-w-xl">
-            <AnimatedText as="p" className="body-xl text-gray-700 dark:text-gray-300 transition-colors duration-300">
-              Développeur Fullstack passionné et formateur, je suis avant tout un résolveur de problèmes. Mon métier : transformer des idées vagues en solutions concrètes, maintenables et prêtes pour la production. Que ce soit coder une API, mettre en place une architecture, ou débloquer un étudiant, je résous les problèmes avec méthode, technique et impact.
-            </AnimatedText>
-          </div>
-          <div className="w-full md:w-[420px] lg:w-[520px] mx-auto md:mx-0">
-            <div className="relative aspect-[4/5] max-w-full mx-auto">
-              <div className="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-gray-200 via-white to-gray-200 dark:from-gray-900 dark:via-black dark:to-gray-900 blur-[2px] opacity-70" />
-              <div className="absolute inset-0 rounded-[28px] ring-1 ring-black/10 dark:ring-white/10" />
-              <div className="absolute inset-1 rounded-[24px] bg-white/90 dark:bg-black/90 backdrop-blur-sm" />
-              <div className="relative h-full w-full rounded-[24px] overflow-hidden ring-1 ring-black/10 dark:ring-white/10 shadow-2xl">
-                <Image src="/images/image.jpg" alt="Photo" fill className="object-cover" />
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-[#FAF9F6] dark:bg-[#090B10]"
+    >
+      {/* Architectural Grid & Subtle Ambient Glow */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-80" />
+      <div className="pointer-events-none absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-blue-500/10 dark:bg-emerald-500/10 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-sky-400/10 dark:bg-blue-600/10 blur-[110px]" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Editorial Intro */}
+          <div className="lg:col-span-7 space-y-7">
+            <div className="hero-stagger inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 shadow-sm">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+              </span>
+              <span className="font-mono text-xs text-slate-700 dark:text-slate-300">
+                {profile.availability}
+              </span>
+              <span className="text-slate-300 dark:text-slate-600">•</span>
+              <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                {profile.location}
+              </span>
+            </div>
+
+            <div className="hero-stagger space-y-3">
+              <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-blue-600 dark:text-emerald-400">
+                Portfolio — Ingénierie Web & Mobile
+              </p>
+              <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl xl:text-[68px] leading-[1.05] tracking-tight text-slate-950 dark:text-white">
+                {profile.lastName}{' '}
+                <span className="bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500 dark:from-sky-400 dark:via-emerald-400 dark:to-teal-300 bg-clip-text text-transparent">
+                  {profile.firstName}
+                </span>
+              </h1>
+              <div className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-xl sm:text-2xl md:text-3xl font-medium text-slate-700 dark:text-slate-200 min-h-[2.5rem]">
+                <span>Développeur</span>
+                <Typewriter
+                  words={profile.rolesAnimated}
+                  className="text-blue-600 dark:text-emerald-400 font-semibold"
+                />
               </div>
-              <div className="pointer-events-none absolute -left-6 -top-6 w-16 h-16 rounded-2xl border-2 border-gray-300 dark:border-gray-700" />
-              <div className="pointer-events-none absolute -right-6 -bottom-6 w-16 h-16 rounded-2xl border-2 border-gray-300 dark:border-gray-700" />
+            </div>
+
+            <p className="hero-stagger text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+              {profile.bio}
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="hero-stagger flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-slate-900/10 dark:shadow-white/10 transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <span>Découvrir mes projets</span>
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('experience')}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] text-slate-900 dark:text-white border border-slate-200 dark:border-white/15 font-medium text-sm sm:text-base transition-all duration-200"
+              >
+                <span>Mon parcours CV</span>
+              </button>
+            </div>
+
+            {/* Direct Contact Strip */}
+            <div className="hero-stagger flex flex-wrap items-center gap-x-6 gap-y-3 pt-2 text-sm text-slate-600 dark:text-slate-400">
+              <a
+                href={profile.socials.email}
+                className="inline-flex items-center gap-2 hover:text-blue-600 dark:hover:text-emerald-400 transition-colors"
+              >
+                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span className="font-mono">{profile.email}</span>
+              </a>
+
+              <a
+                href={profile.phoneHref}
+                className="inline-flex items-center gap-2 hover:text-blue-600 dark:hover:text-emerald-400 transition-colors"
+              >
+                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span className="font-mono">{profile.phone}</span>
+              </a>
+
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-emerald-400 transition-colors"
+              >
+                <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span className="font-mono">GitHub</span>
+              </a>
             </div>
           </div>
+
+          {/* Right Column: Architectural Portrait Frame */}
+          <div className="lg:col-span-5 hero-stagger">
+            <div className="relative max-w-[380px] sm:max-w-[420px] mx-auto">
+              {/* Architectural corner brackets */}
+              <div className="pointer-events-none absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-blue-600/70 dark:border-emerald-400/70 rounded-tl-xl" />
+              <div className="pointer-events-none absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-blue-600/70 dark:border-emerald-400/70 rounded-br-xl" />
+
+              <div className="relative rounded-3xl p-2.5 bg-white dark:bg-[#111520] border border-slate-200 dark:border-white/10 shadow-2xl shadow-slate-900/10 dark:shadow-black/50">
+                <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800">
+                  <Image
+                    src="/images/profile.jpg"
+                    alt="Portrait de Kouakou Espérance Yannick"
+                    fill
+                    priority
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-mono text-emerald-300 uppercase tracking-wider">
+                        Priviapps • France
+                      </p>
+                      <p className="text-sm font-semibold text-white">
+                        Fullstack Web & Mobile
+                      </p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/15 text-white backdrop-blur-md border border-white/20">
+                      Next.js / Flutter
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating badge */}
+              <div className="hidden sm:flex items-center gap-3 absolute -left-8 top-10 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#151A28]/95 border border-slate-200 dark:border-white/10 shadow-lg backdrop-blur-md">
+                <div className="w-8 h-8 rounded-lg bg-blue-600/10 dark:bg-emerald-400/15 flex items-center justify-center text-blue-600 dark:text-emerald-400 font-mono text-xs font-bold">
+                  M2
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white">Master Algèbre</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Rigueur analytique</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Key Metrics Bento Bar */}
+        <div className="hero-stagger mt-14 md:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {keyMetrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="rounded-2xl p-5 bg-white/90 dark:bg-[#111520]/90 border border-slate-200/80 dark:border-white/10 shadow-sm"
+            >
+              <p className="font-display font-bold text-2xl sm:text-3xl text-slate-950 dark:text-white">
+                {metric.value}
+              </p>
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200 mt-1">
+                {metric.label}
+              </p>
+              <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {metric.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   )
-} 
+}

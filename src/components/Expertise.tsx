@@ -1,216 +1,174 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { useState } from 'react'
 import Image from 'next/image'
-import AnimatedText from './AnimatedText'
+import { interests, skillGroups, strengths, techLogos, TechToolItem } from '@/data/portfolioData'
 
-gsap.registerPlugin(ScrollTrigger)
+type ToolFilter = 'all' | TechToolItem['category']
 
-const techLogos = [
-  { src: '/images/aws.svg', alt: 'AWS' },
-  { src: '/images/vitejs.svg', alt: 'Vite.js' },
-  { src: '/images/tailwind.svg', alt: 'Tailwind CSS' },
-  { src: '/images/nextjs2.svg', alt: 'Next.js' },
-  { src: '/images/typescript.svg', alt: 'TypeScript' },
-  { src: '/images/docker.svg', alt: 'Docker' },
-  { src: '/images/gitlab.svg', alt: 'GitLab' },
-  { src: '/images/digitalOcean.svg', alt: 'DigitalOcean' },
-  { src: '/images/figma.svg', alt: 'Figma' },
-  { src: '/images/framer.svg', alt: 'Framer' },
-  { src: '/images/laravel.svg', alt: 'Laravel' },
-  { src: '/images/spring.svg', alt: 'Springboot' },
-  { src: '/images/jira.svg', alt: 'Jira' },
-]
-
-const expertiseData = [
-  {
-    icon: "🖥️",
-    title: "Développement Front-End Avancé",
-    description: "Je conçois des interfaces utilisateur élégantes et performantes avec React.js, Next.js et Tailwind CSS. Mon approche combine design moderne, accessibilité et performances optimales pour créer des expériences digitales mémorables."
-  },
-  {
-    icon: "⚙️",
-    title: "Architecture Back-End Robustes",
-    description: "Je développe des APIs sécurisées et scalables avec Node.js, Express et des bases de données relationnelles et NoSQL. J'implémente des solutions techniques solides, prêtes pour la production et faciles à maintenir."
-  },
-  {
-    icon: "☁️",
-    title: "DevOps & Infrastructure Cloud",
-    description: "Je maîtrise le déploiement et la gestion d'infrastructures cloud avec AWS, Docker et CI/CD. J'automatise les processus, assure la sécurité et optimise les performances pour des applications toujours disponibles."
-  }
+const toolTabs: { id: ToolFilter; label: string }[] = [
+  { id: 'all', label: 'Tous' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'frontend', label: 'Web Frontend' },
+  { id: 'backend', label: 'Backend & DB' },
+  { id: 'devops', label: 'DevOps & Outils' },
 ]
 
 export const Expertise = () => {
-  const sectionRef = useRef<HTMLElement>(null)
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
-  const sliderRef = useRef<HTMLDivElement>(null)
-  const logoTrackRef = useRef<HTMLDivElement>(null)
+  const [toolFilter, setToolFilter] = useState<ToolFilter>('all')
 
-  useEffect(() => {
-    const section = sectionRef.current
-    const cards = cardsRef.current
-    const logoTrack = logoTrackRef.current
-
-    if (section && cards) {
-      // Animation du titre simplifiée
-      gsap.fromTo(
-        section.querySelector('h2'),
-        {
-          opacity: 0,
-          y: 30
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 85%',
-            toggleActions: "play none none reverse",
-            once: true
-          }
-        }
-      )
-
-      // Animation des cartes simplifiée
-      cards.forEach((card, index) => {
-        if (card) {
-          gsap.fromTo(
-            card,
-            { 
-              opacity: 0,
-              y: 30
-            },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              delay: index * 0.1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 85%',
-                toggleActions: "play none none reverse",
-                once: true
-              }
-            }
-          )
-        }
-      })
-    }
-
-    // Animation du défilement des logos simplifiée
-    if (logoTrack) {
-      const logoWidth = logoTrack.scrollWidth / 2
-      
-      const tl = gsap.timeline({
-        repeat: -1,
-        defaults: { ease: 'none' }
-      })
-
-      tl.to(logoTrack, {
-        x: -logoWidth,
-        duration: 30,
-        ease: 'none'
-      })
-
-      // Pause sur hover simplifiée
-      const slider = sliderRef.current
-      if (slider) {
-        const handleMouseEnter = () => tl.pause()
-        const handleMouseLeave = () => tl.play()
-        
-        slider.addEventListener('mouseenter', handleMouseEnter)
-        slider.addEventListener('mouseleave', handleMouseLeave)
-        
-        return () => {
-          slider.removeEventListener('mouseenter', handleMouseEnter)
-          slider.removeEventListener('mouseleave', handleMouseLeave)
-        }
-      }
-    }
-  }, [])
+  const filteredTools =
+    toolFilter === 'all' ? techLogos : techLogos.filter((tool) => tool.category === toolFilter)
 
   return (
-    <section ref={sectionRef} className="pt-32 py-20 md:py-32 bg-gradient-to-b from-white to-gray-100 dark:from-black dark:to-gray-900 transition-colors duration-300" id="expertise">
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center text-center mb-12 md:mb-16">
-          <AnimatedText as="h2" className="font-abel text-[48px] md:text-[64px] leading-[110%] tracking-[-0.01em] text-gray-900 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-emerald-600">
-            Expertise Technique
-          </AnimatedText>
-          <p className="font-labil text-lg md:text-2xl max-w-3xl text-gray-600 dark:text-gray-300 mt-4">
-            Des solutions complètes, de la conception au déploiement
+    <section
+      id="expertise"
+      className="section-shell bg-white dark:bg-[#0D1017] border-t border-slate-200/80 dark:border-white/10"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="max-w-3xl mb-14 md:mb-16">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-600 dark:text-emerald-400 mb-3">
+            03 / Compétences & Atouts
+          </p>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-950 dark:text-white tracking-tight">
+            Stack technique, architecture & savoir-être
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            Une maîtrise transversale du cycle de vie logiciel : du design d’interface au mobile multiplateforme, jusqu’aux APIs et au déploiement CI/CD.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 mb-16 md:mb-20">
-          {expertiseData.map((expertise, index) => (
+        {/* 4 Technical Competency Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          {skillGroups.map((group) => (
             <div
-              key={index}
-              ref={(el) => { if (el) cardsRef.current[index] = el }}
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-[#0a0a0a] ring-1 ring-black/10 dark:ring-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+              key={group.id}
+              className="rounded-3xl p-6 sm:p-7 bg-[#FAF9F6] dark:bg-[#131824] border border-slate-200/90 dark:border-white/10 hover:border-blue-500/40 dark:hover:border-emerald-400/40 transition-colors"
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-emerald-500"></div>
-              <div className="p-6 md:p-8">
-                <div className="flex items-start gap-4 mb-4">
-                  <span className="text-3xl md:text-4xl transition-transform duration-300 group-hover:scale-110">{expertise.icon}</span>
-                  <AnimatedText as="h3" className="title-sm text-gray-900 dark:text-white font-semibold">{expertise.title}</AnimatedText>
-                </div>
-                <AnimatedText as="p" className="body-xl text-gray-600 dark:text-gray-300">{expertise.description}</AnimatedText>
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <h3 className="font-display font-bold text-xl text-slate-950 dark:text-white">
+                  {group.title}
+                </h3>
+                <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-blue-600 dark:text-emerald-400">
+                  {group.badge}
+                </span>
               </div>
-              <div className="absolute -inset-[1px] bg-gradient-to-br from-blue-400/20 via-emerald-400/20 to-cyan-500/20 opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-500" />
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
+                {group.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="font-mono text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-[#0D1017] text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-white/10"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="relative rounded-3xl ring-1 ring-black/10 dark:ring-white/10 overflow-hidden bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-black p-8 md:p-10">
-            <h3 className="font-labil text-2xl md:text-3xl text-gray-900 dark:text-white mb-6">Méthodologie de travail</h3>
-            <ul className="space-y-5">
-              <li className="flex gap-4 items-start p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-bold mt-0.5">1</div>
-                <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-1">Analyse et Conception</h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">Étude des besoins, définition des spécifications et architecture technique.</p>
-                </div>
-              </li>
-              <li className="flex gap-4 items-start p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs font-bold mt-0.5">2</div>
-                <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-1">Développement Itératif</h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">Implémentation progressive avec tests, revues de code et feedback continu.</p>
-                </div>
-              </li>
-              <li className="flex gap-4 items-start p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50">
-                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500 flex items-center justify-center text-white text-xs font-bold mt-0.5">3</div>
-                <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-1">Déploiement et Maintenance</h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">Mise en production, monitoring et évolution de l'application.</p>
-                </div>
-              </li>
-            </ul>
+        {/* Full Visual Tech Tools Wall */}
+        <div className="mb-16 rounded-3xl p-6 sm:p-8 bg-[#FAF9F6] dark:bg-[#131824] border border-slate-200/90 dark:border-white/10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7">
+            <div>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-slate-950 dark:text-white">
+                Outils & Écosystème au quotidien ({filteredTools.length})
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Flutter, Dart, React Native, Next.js, Node.js, Laravel, Docker, Bases de données et CI/CD
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {toolTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setToolFilter(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    toolFilter === tab.id
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-sm'
+                      : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="relative">
-            <div className="mb-4">
-              <h3 className="font-labil text-2xl md:text-3xl text-gray-900 dark:text-white">Technologies Maîtrisées</h3>
-              <p className="text-gray-600 dark:text-gray-300 mt-2">Un écosystème complet pour des applications modernes et performantes</p>
-            </div>
-            <div ref={sliderRef} className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-gray-800 to-black p-6">
-              <div ref={logoTrackRef} className="flex gap-8 md:gap-16 items-center">
-                {techLogos.map((logo, index) => (
-                  <div key={index} className="flex-shrink-0 w-[60px] h-[60px] md:w-[80px] md:h-[80px] relative grayscale hover:grayscale-0 transition-all duration-300 hover:scale-110">
-                    <Image src={logo.src} alt={logo.alt} fill className="object-contain" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5">
+            {filteredTools.map((tool) => (
+              <div
+                key={`${tool.category}-${tool.name}`}
+                className="group flex flex-col items-center justify-center gap-2.5 p-4 rounded-2xl bg-white dark:bg-[#0D1017] border border-slate-200/90 dark:border-white/10 hover:border-blue-500/50 dark:hover:border-emerald-400/50 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+              >
+                <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-white p-2 flex items-center justify-center ring-1 ring-slate-200/70 dark:ring-white/20 overflow-hidden">
+                  <div className={`relative w-full h-full ${tool.padded ? 'scale-[1.35]' : ''}`}>
+                    <Image
+                      src={tool.src}
+                      alt={tool.name}
+                      fill
+                      className="object-contain transition-transform duration-200 group-hover:scale-110"
+                    />
                   </div>
-                ))}
-                {techLogos.map((logo, index) => (
-                  <div key={`duplicate-${index}`} className="flex-shrink-0 w-[60px] h-[60px] md:w-[80px] md:h-[80px] relative grayscale hover:grayscale-0 transition-all duration-300 hover:scale-110">
-                    <Image src={logo.src} alt={logo.alt} fill className="object-contain" />
-                  </div>
-                ))}
+                </div>
+                <span className="font-mono text-xs font-medium text-center text-slate-800 dark:text-slate-200">
+                  {tool.name}
+                </span>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black"></div>
+            ))}
+          </div>
+        </div>
+
+        {/* Atouts & Intérêts */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-9">
+            <h3 className="font-display font-bold text-2xl text-slate-950 dark:text-white mb-6">
+              Atouts professionnels
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {strengths.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className={`rounded-2xl p-5 bg-[#FAF9F6] dark:bg-[#131824] border border-slate-200/90 dark:border-white/10 ${
+                    idx === strengths.length - 1 ? 'sm:col-span-2 lg:col-span-3' : ''
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-emerald-400 shrink-0" />
+                    <h4 className="font-display font-semibold text-base text-slate-950 dark:text-white">
+                      {item.title}
+                    </h4>
+                  </div>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h3 className="font-display font-bold text-2xl text-slate-950 dark:text-white mb-6">
+              Centres d&apos;intérêt
+            </h3>
+            <div className="space-y-4">
+              {interests.map((interest) => (
+                <div
+                  key={interest.label}
+                  className="rounded-2xl p-5 bg-[#FAF9F6] dark:bg-[#131824] border border-slate-200/90 dark:border-white/10"
+                >
+                  <p className="font-display font-semibold text-base text-slate-950 dark:text-white">
+                    {interest.label}
+                  </p>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    {interest.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

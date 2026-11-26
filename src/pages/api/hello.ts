@@ -1,13 +1,16 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
-import type { NextApiRequest, NextApiResponse } from "next";
+import type { NextApiRequest, NextApiResponse } from 'next'
+import { profile } from '@/data/portfolioData'
 
 type Data = {
-  name: string;
-};
+  name: string
+  role: string
+  email: string
+}
 
-export default function handler(
-  req: NextApiRequest,
-  res: NextApiResponse<Data>,
-) {
-  res.status(200).json({ name: "Christian Braffo" });
+export default function handler(req: NextApiRequest, res: NextApiResponse<Data>) {
+  res.status(200).json({
+    name: profile.fullName,
+    role: profile.title,
+    email: profile.email,
+  })
 }
