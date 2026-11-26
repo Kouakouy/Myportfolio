@@ -1,6 +1,8 @@
 import Head from 'next/head'
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
 import { Experience } from '@/components/Experience'
@@ -10,26 +12,33 @@ import { Contact } from '@/components/Contact'
 import { profile } from '@/data/portfolioData'
 import { setLenisInstance } from '@/lib/scroll'
 
+gsap.registerPlugin(ScrollTrigger)
+
 export default function Home() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.085,
       touchMultiplier: 1.5,
     })
     setLenisInstance(lenis)
 
-    let rafId = 0
-    function raf(time: number) {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
+    lenis.on('scroll', ScrollTrigger.update)
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000)
     }
-    rafId = requestAnimationFrame(raf)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+
+    const handleLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', handleLoad)
 
     return () => {
-      cancelAnimationFrame(rafId)
+      window.removeEventListener('load', handleLoad)
+      gsap.ticker.remove(tick)
       setLenisInstance(null)
       lenis.destroy()
     }
