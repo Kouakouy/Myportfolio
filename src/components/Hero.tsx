@@ -233,13 +233,22 @@ export const Hero = () => {
                 </svg>
               </button>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('experience')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] text-slate-900 dark:text-white border border-slate-200 dark:border-white/15 font-medium text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
+              <a
+                href={profile.cvUrl}
+                download={profile.cvFileName}
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] text-slate-900 dark:text-white border border-slate-200 dark:border-white/15 font-medium text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
               >
-                <span>Mon parcours CV</span>
-              </button>
+                <svg
+                  className="w-4 h-4 text-blue-600 dark:text-emerald-400 transition-transform duration-200 group-hover:translate-y-0.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Télécharger mon CV</span>
+              </a>
             </div>
 
             {/* Direct Contact Strip */}

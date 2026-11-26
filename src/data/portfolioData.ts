@@ -66,6 +66,8 @@ export const profile = {
   phone: '+225 07 57 86 32 74',
   phoneHref: 'tel:+2250757863274',
   availability: 'Disponible pour CDI, missions & projets',
+  cvUrl: '/CV-Kouakou-Esperance-Yannick.pdf',
+  cvFileName: 'CV-Kouakou-Esperance-Yannick.pdf',
   bio: "Développeur web et mobile passionné, je conçois des applications modernes et efficaces en alliant créativité, rigueur technique et architecture évolutive. Mon sens de l'innovation et ma maîtrise des écosystèmes JavaScript, PHP/Laravel et Flutter me permettent de livrer des solutions concrètes, maintenables et orientées résultats.",
   socials: {
     github: 'https://github.com/Kouakouy',

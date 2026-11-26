@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { SpotlightCard } from './SpotlightCard'
-import { education, experiences } from '@/data/portfolioData'
+import { education, experiences, profile } from '@/data/portfolioData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -127,16 +127,35 @@ export const Experience = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="exp-header max-w-3xl mb-14 md:mb-16">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-600 dark:text-emerald-400 mb-3">
-            01 / Parcours & Formation
-          </p>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-950 dark:text-white tracking-tight">
-            Expériences professionnelles & cursus académique
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Un parcours construit entre projets internationaux, missions freelance, ingénierie produit et solide formation mathématique & informatique.
-          </p>
+        <div className="exp-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-600 dark:text-emerald-400 mb-3">
+              01 / Parcours & Formation
+            </p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-950 dark:text-white tracking-tight">
+              Expériences professionnelles & cursus académique
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
+              Un parcours construit entre projets internationaux, missions freelance, ingénierie produit et solide formation mathématique & informatique.
+            </p>
+          </div>
+
+          <a
+            href={profile.cvUrl}
+            download={profile.cvFileName}
+            className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#FAF9F6] dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-900 dark:text-white border border-slate-200 dark:border-white/15 font-medium text-sm shrink-0 self-start md:self-auto transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              className="w-4 h-4 text-blue-600 dark:text-emerald-400 transition-transform duration-200 group-hover:translate-y-0.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Télécharger le CV (PDF)</span>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
