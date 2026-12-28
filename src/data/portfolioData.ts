@@ -219,8 +219,8 @@ export const education: EducationItem[] = [
 
 export const projects: ProjectItem[] = [
   {
-    id: 'wesemba',
-    title: 'Wesemba',
+    id: 'weseemba',
+    title: 'Weseemba',
     subtitle: "Plateforme de vente d'images, vidéos et audios",
     category: 'web',
     typeLabel: 'Web App • Marketplace',
