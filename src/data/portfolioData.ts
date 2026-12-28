@@ -291,6 +291,74 @@ export const projects: ProjectItem[] = [
     accent: 'from-violet-500 to-blue-600',
   },
   
+  {
+    id: 'innova-school',
+    title: 'Innova School',
+    subtitle: 'Logiciel de gestion scolaire',
+    category: 'web',
+    typeLabel: 'Web App • EdTech',
+    description:
+      "Plateforme web de gestion scolaire développée pour INNOVA SCHOOL, permettant de digitaliser et centraliser les processus pédagogiques, administratifs et financiers des établissements.",
+    valueAdded:
+      "Contribue à la modernisation de la gestion scolaire en facilitant le suivi des élèves et l'organisation des activités des établissements.",
+    features: [
+      'Gestion des élèves et des établissements scolaires',
+      'Suivi pédagogique et gestion des notes',
+      'Gestion administrative et financière',
+      'Centralisation des données scolaires',
+    ],
+    stack: ['PHP', 'MySQL'],
+    image: '/images/innova-school.jpg',
+    imagePosition: 'top',
+    featured: true,
+    accent: 'from-blue-500 to-indigo-600',
+  },
+  {
+    id: 'akuunda-pay',
+    title: 'Akuunda Pay',
+    subtitle: 'Application mobile de paiement transfrontalier',
+    category: 'mobile',
+    typeLabel: 'Mobile Flutter • FinTech',
+    description:
+      "Application mobile de paiement Akuunda Pay conçue pour faciliter les transactions financières et les paiements transfrontaliers. J'ai participé au développement frontend de l'application avec Flutter.",
+    valueAdded:
+      "Participation à la conception et à l'intégration des interfaces mobiles offrant une expérience utilisateur fluide pour les opérations financières.",
+    features: [
+      'Conception et intégration des interfaces mobiles avec Flutter',
+      'Interface de consultation du solde disponible',
+      'Parcours de réception, paiement et retrait',
+      'Consultation de l’historique des transactions',
+      'Interfaces dédiées aux services financiers complémentaires',
+    ],
+    stack: ['Flutter', 'Dart'],
+    image: '/images/akuunda-pay.png',
+    imagePosition: 'center',
+    imageFit: 'contain',
+    featured: true,
+    accent: 'from-purple-700 to-orange-500',
+  },
+  {
+    id: 'felicity-solar-erp',
+    title: 'Felicity Solar ERP',
+    subtitle: "Système ERP de gestion d'entreprise",
+    category: 'web',
+    typeLabel: 'Web App • ERP • Fullstack',
+    description:
+      "Solution ERP développée pour Felicity Solar, visant à digitaliser et centraliser les processus de gestion de l'entreprise à travers une application web moderne.",
+    valueAdded:
+      "Conception d'une solution fullstack reposant sur une architecture séparant le frontend et le backend, avec une base de données relationnelle et une infrastructure conteneurisée.",
+    features: [
+      'Développement frontend avec Next.js',
+      'Développement backend avec NestJS',
+      'Gestion et persistance des données avec PostgreSQL',
+      'Conteneurisation des services avec Docker',
+    ],
+    stack: ['Next.js', 'NestJS', 'Docker', 'PostgreSQL'],
+    image: '/images/felicity-solar-erp.jpg',
+    imagePosition: 'top',
+    featured: true,
+    accent: 'from-orange-500 to-amber-600',
+  },
 ]
 
 export const skillGroups: SkillGroup[] = [
